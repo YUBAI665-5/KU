@@ -39940,7 +39940,7 @@ for i = 1, #version do
     coloredVersion = coloredVersion .. '<font color="' .. gradientColors[colorIndex] .. '">' .. version:sub(i, i) .. '</font>'
 end
 WindUI:Popup({
-    Title = '<font color="' .. gradientColors[1] .. '">wdf</font><font color="' .. gradientColors[5] .. '">ex-Hub</font>',
+    Title = '<font color="' .. gradientColors[1] .. '">KU-Hub</font><font color="' .. gradientColors[5] .. '">作者:3629335696</font>',
     IconThemed = true,
     Content = "尊敬的用户 " .. coloredUsername .. " \n您使用的 <font color='" .. gradientColors[1] .. "'>K</font><font color='" .. gradientColors[5] .. "'>U-Hub</font> 当前版本号是: " .. coloredVersion .. "\n脚本已就绪！",
     Buttons = {
