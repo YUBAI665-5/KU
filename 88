@@ -1,0 +1,68 @@
+本地玩家=游戏：GetService(“玩家”)
+本地RunService=game:GetService("RunService")
+local plr=players.LocalPlayer
+本地字符=plr.Character或plr.CharacterAdded:Wait()
+本地HRP=char:WaitForChild("HumanoidRootPart")
+局部hum=char:WaitForChild("人类")
+本地飞行=假的
+本地速度=60
+局部垂直=0
+本地gui
+局部交换
+本地upbtn
+本地downBtn
+局部函数集Vertical(v)
+垂直=v
+结束
+局部函数集飞行(v)
+飞行=v
+hum.PlatformStand=v
+如果toggleBtn，则
+飞行:开"或"飞行:关"
+toggleBtn.BackgroundColor3=v和Color3.fromRGB(0、160、90)或Color3.fromRGB(60、60、60)
+结束
+end
+local function makeGui()
+    gui = Instance.new("ScreenGui")
+    gui.Name = "FlyAxisYGui"
+    gui.ResetOnSpawn = false
+    gui.Parent = plr:WaitForChild("PlayerGui")
+    toggleBtn = Instance.new("TextButton")
+    toggleBtn.Name = "FlyToggleBtn"
+    toggleBtn.Size = UDim2.new(0, 90, 0, 50)
+    toggleBtn.Position = UDim2.new(0, 20, 0, 120)
+    toggleBtn.Text = "飞行:关"
+    toggleBtn.TextScaled = true
+    toggleBtn.BackgroundColor3 = Color3.fromRGB(60, 60, 60)
+    toggleBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+    toggleBtn.Parent = gui
+    toggleBtn.MouseButton1Click:Connect(function()
+        setFlying(not flying)
+    end)
+    upBtn = Instance.new("TextButton")
+    upBtn.Name = "UpButton"
+    upBtn.Size = UDim2.new(0, 70, 0, 50)
+    upBtn.Position = UDim2.new(0, 20, 0, 190)
+    upBtn.Text = "↑"
+    upBtn.TextScaled = true
+    upBtn.Parent = gui
+    upBtn.InputBegan:Connect(function() setVertical(1) end)
+    upBtn.InputEnded:Connect(function() setVertical(0) end)
+    downBtn = Instance.new("TextButton")
+    downBtn.Name = "DownButton"
+    downBtn.Size = UDim2.new(0, 70, 0, 50)
+    downBtn.Position = UDim2.new(0, 100, 0, 190)
+    downBtn.Text = "↓"
+    downBtn.TextScaled = true
+    downBtn.Parent = gui
+    downBtn.InputBegan:Connect(function() setVertical(-1) end)
+    downBtn.InputEnded:Connect(function() setVertical(0) end)
+end
+RunService.RenderStepped:Connect(function(dt)
+    if not flying then return end
+    if vertical ~= 0 then
+        local y = Vector3.new(0, vertical, 0)
+        hrp.CFrame = hrp.CFrame + (y.Unit * speed * dt)
+    end
+end)
+task.spawn(makeGui)
